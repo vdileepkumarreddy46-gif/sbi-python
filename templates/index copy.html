@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signavox Bank - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background-color: #fff;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      margin: 0;
+      color: #7a1e88;
+    }
+
+    .header .logo {
+      font-weight: bold;
+      color: #0072CE;
+    }
+
+    .search-bar {
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .search-bar input {
+      width: 90%;
+      padding: 10px;
+      border-radius: 25px;
+      border: 1px solid #d02828;
+      outline: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .grid-item {
+      background: #fff;
+      border-radius: 12px;
+      text-align: center;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .grid-item:hover {
+      transform: scale(1.05);
+    }
+
+    .grid-item img {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 8px;
+    }
+
+    .promo {
+      background: #cbc6c6;
+      margin: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: #000000;
+      box-shadow: 0 1px 4px rgba(209, 49, 49, 0.1);
+    }
+
+    .bottom-row {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px;
+    }
+
+    .bottom-btn {
+      flex: 1 1 22%;
+      background: #fff;
+      padding: 12px;
+      text-align: center;
+      border-radius: 10px;
+      font-size: 12px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Upload Section */
+    .upload-section {
+      margin: 20px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .upload-section h2 {
+      font-size: 16px;
+      color: #7a1e88;
+      margin-bottom: 12px;
+    }
+
+    .upload-section input[type="file"] {
+      margin: 10px 0;
+    }
+
+    .upload-section button {
+      background: #0072CE;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .upload-section button:hover {
+      background: #005a9e;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>Signavox <span class="logo">Bank</span></h1>
+    <div>📞</div>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search...." />
+  </div>
+
+  <div class="grid">
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/1250/1250678.png" alt="Accounts" />
+      Accounts
+    </div>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/1250/1250691.png" alt="Deposits" />
+      Deposits
+    </div>
+    <a href="{{ url_for('statement') }}" class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/3176/3176296.png" alt="Statement" />
+      Statement
+    </a>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png" alt="Investments" />
+      Investments
+    </div>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="Insurance" />
+      Insurance
+    </div>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/2099/2099199.png" alt="Cards" />
+      Cards
+    </div>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/4315/4315445.png" alt="YONO Pay" />
+      YONO Pay
+    </div>
+    <div class="grid-item">
+      <img src="https://cdn-icons-png.flaticon.com/512/943/943596.png" alt="YONO Cash" />
+      YONO Cash
+    </div>
+  </div>
+
+  <div class="promo">
+    <strong>Congrats!</strong> You are eligible for Life Cover up to ₹2,00,000. Get Policy instantly without Medical
+    test or Documentation.<br>
+    <strong>Tap here to Avail Now!</strong>
+  </div>
+
+  <!-- ✅ New Upload Excel Section -->
+  <div class="upload-section">
+    <h2>Upload Excel to Generate PDF Statement</h2>
+    <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data">
+      <input type="file" name="file" accept=".xlsx,.xls" required />
+      <br>
+      <button type="submit">Generate PDF</button>
+    </form>
+  </div>
+
+  <div class="bottom-row">
+    <div class="bottom-btn">Shop & Order</div>
+    <div class="bottom-btn">Bill Payment</div>
+    <div class="bottom-btn">Mobility</div>
+    <div class="bottom-btn">Train Ticket</div>
+  </div>
+
+</body>
+</html>

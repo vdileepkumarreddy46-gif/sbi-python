@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signavox Bank – Account Statement</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+    :root{
+      --svx-blue:#1f4aa1;
+      --text:#000000;
+      --table-border:#bfbfbf;
+      --thead-bg:#eeeeee;
+    }
+
+    body{
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:#ffffff; 
+      margin:0;
+    }
+
+    .page{
+      width: auto;
+      min-height: auto;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .logo-row{ display:flex; align-items:center; gap:7px; margin-bottom:10px; }
+    .logo-row img{ height:30px; }
+    .bank-name{ font-size:28px; font-weight:700; color:var(--svx-blue); }
+
+    /* Tighter details grid */
+    .kv-grid{
+      display:grid;
+      grid-template-columns: 130px 10px 1fr; /* narrower label and colon columns */
+      row-gap:2px; column-gap:0px;
+      font-size:10px;
+      margin-top:6px;
+      max-width: 500px;
+    }
+    .kv-label{ font-weight:normal; }
+    .kv-grid > div:nth-child(3n) { padding-left: 4px; } /* add small space before value */
+    .section-title{ font-size:14px; font-weight:normal; margin:12px 0 8px; }
+
+    table{ width:100%; border-collapse:collapse; font-size:12px; }
+    thead th{ text-align:left; font-weight:700; padding:6px; border:1px solid var(--table-border); }
+    tbody td{ padding:6px; border:1px solid var(--table-border); }
+    .tar{ text-align:right; }
+    .tac{ text-align:center; }
+
+    .note{ font-size:11px; margin-top:10px; line-height:1.4; }
+    .foot-note{ font-size:10.5px; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Logo Row -->
+    <div class="logo-row">
+      <img src="https://signavoxtechnologies.com/_next/static/media/signavox-bright.aa1ebb4d.png" alt="Signavox Logo">
+      <div class="bank-name">Signavox Bank</div>
+    </div>
+
+    <!-- Details grid -->
+    <div class="kv-grid">
+      <div class="kv-label">Account Name</div><div>:</div><div>{{ account_details["Account Name"] }}</div>
+      <div class="kv-label">Address</div><div>:</div><div>{{ account_details["Address"] }}</div>
+      <div class="kv-label">Statement Date</div><div>:</div><div>{{ account_details["Statement Date"] }}</div>
+      <div class="kv-label">Account Number</div><div>:</div><div>{{ account_details["Account Number"] }}</div>
+      <div class="kv-label">Account Description</div><div>:</div><div>{{ account_details["Account Description"] }}</div>
+      <div class="kv-label">Branch</div><div>:</div><div>{{ account_details["Branch"] }}</div>
+      <div class="kv-label">Drawing Power</div><div>:</div><div>{{ account_details["Drawing Power"] }}</div>
+      <div class="kv-label">Interest Rate(% p.a.)</div><div>:</div><div>{{ account_details["Interest Rate(% p.a.)"] }}</div>
+      <div class="kv-label">MOD Balance</div><div>:</div><div>{{ account_details["MOD Balance"] }}</div>
+      <div class="kv-label">CIF No.</div><div>:</div><div>{{ account_details["CIF No."] }}</div>
+      <div class="kv-label">IFSC Code</div><div>:</div><div>{{ account_details["IFSC Code"] }}</div>
+      <div class="kv-label">MICR Code</div><div>:</div><div>{{ account_details["MICR Code"] }}</div>
+      <div class="kv-label">Nomination Registered</div><div>:</div><div>{{ account_details["Nomination Registered"] }}</div>
+      <div class="kv-label">Balance as on 10 Dec 2021</div><div>:</div><div>{{ account_details["Balance as on 10 Dec 2021"] }}</div>
+    </div>
+
+  
+    <div class="section-title">
+      Account Statement from {{ start_date }} to {{ end_date }}
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th class="tac">txn_date</th>
+          <th class="tac">Value Date</th>
+          <th>description</th>
+          <th>cheque_no</th>
+          <th class="tar">withdrawal</th>
+          <th class="tar">deposits</th>
+          <th class="tar">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+  {% for tx in transactions %}
+  <tr>
+    <td class="tac">{{ tx.get("txn_date","") }}</td> 
+    <td class="tac">--</td> <!-- No Value Date in Excel, placeholder -->
+    <td>{{ tx.get("description","") }}</td>
+    <td>{{ tx.get("cheque_no","") }}</td>
+    <td class="tar">{{ tx.get("withdrawal","") }}</td>
+    <td class="tar">{{ tx.get("deposits","") }}</td>
+    <td class="tar">{{ tx.get("balance","") }}</td>
+  </tr>
+  {% endfor %}
+</tbody>
+
+
+    </table>
+
+    <div class="note">
+      Please do not share your ATM, Debit/Credit card number, PIN (Personal Identification Number) and OTP (One Time Password) with anyone over mail, SMS, phone call or any other media. Bank never asks for such information.
+    </div>
+
+    <div class="foot-note">
+      **This is a computer generated statement and does not require a signature.
+    </div>
+  </div>
+</body>
+</html>
